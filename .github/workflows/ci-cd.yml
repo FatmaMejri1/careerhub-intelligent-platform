@@ -115,7 +115,7 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-          cache-dependency-path: microservice-AI/requirement.txt
+          cache-dependency-path: microservice-AI/requirements.txt
 
       - name:  Install dependencies
         run: |
