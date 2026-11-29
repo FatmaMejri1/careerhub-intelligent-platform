@@ -131,8 +131,13 @@ jobs:
           python -m pip install ruff
           ruff check app/ --select E9 --output-format=github
 
-      - name: Run AI service tests
-        run: python -m pytest --tb=short -q
+      - name: Check AI tests
+        run: |
+          if find . -type f \( -name "test_*.py" -o -name "*_test.py" \) | grep -q .; then
+            python -m pytest --tb=short -q
+          else
+            echo "::warning::No AI tests found. Automated AI testing is not implemented yet."
+          fi
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
 
